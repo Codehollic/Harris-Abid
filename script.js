@@ -85,7 +85,7 @@ chrome.app.classList.toggle('is-done',done);
 if(active!==lastActive){lastActive=active;
 setText(chrome.il,{title:'Title',portrait:'Product visual',proof:'Proof / Sales dashboard',frame:'Case / Sales growth'}[active]);
 setText(chrome.kl,{title:'Typography',portrait:'Fill',proof:'Dashboard figures',frame:'Layout'}[active]);
-setText(chrome.k1,{title:'Space Grotesk · Medium',portrait:'Vector · 3 layers',proof:'$5,457 in 5 weeks · 269 orders',frame:'Auto layout · 12 cols'}[active]);
+setText(chrome.k1,{title:'Space Grotesk · Medium',portrait:'Glass scene · 5 layers',proof:'$5,457 in 5 weeks · 269 orders',frame:'Auto layout · 12 cols'}[active]);
 if(active==='proof')setText(chrome.k2,'≈3× the same dates last year');if(active==='frame')setText(chrome.k2,'Margin 32 · Gutter 24');
 const[ct,css]=CON[active];setText(chrome.ct,ct);chrome.con.style.cssText=css;
 const ag=AGENT[active]||['All agents','#88d9ba'];setText(chrome.an,ag[0]);chrome.ad.style.background=ag[1];
@@ -313,3 +313,8 @@ all('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(++opened>=2)q('
 q('#summary-close').addEventListener('click',close);q('#summary-contact').addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shown&&card.classList.contains('is-on')&&!q('#evidence-dialog')?.open)close();});}
 })();
+
+// Studio product visual: the scene tilts gently toward the pointer.
+(()=>{const board=document.querySelector('.canvas-content'),art=document.querySelector('.canvas-art');if(!board||!art||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+board.addEventListener('pointermove',e=>{if(document.body.classList.contains('effects-paused'))return;const r=board.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;art.style.setProperty('--rx',(nx*14).toFixed(1)+'deg');art.style.setProperty('--ry',(-ny*10).toFixed(1)+'deg');});
+board.addEventListener('pointerleave',()=>{art.style.removeProperty('--rx');art.style.removeProperty('--ry');});})();
